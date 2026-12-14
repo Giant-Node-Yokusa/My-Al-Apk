@@ -1,2 +1,20 @@
-# My-Al-Apk
-mkdir -p ~/my-agent-app/mobile/.github/workflows nano ~/my-agent-app/mobile/.github/workflows/build_apk.yml
+name: Build Android APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: pip install flet
+      - run: flet build apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-ai-app-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          
